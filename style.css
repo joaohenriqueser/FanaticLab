@@ -318,6 +318,45 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.08
 .trail-end { position: relative; height: 150px; }
 .trail-end .anchor { left: 38%; top: 62%; }
 
+/* ---------- Avaliações ---------- */
+.reviews { padding: 12px 0 96px; }
+.reviews-head { text-align: center; max-width: 600px; margin: 0 auto 48px; }
+.reviews-head h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 800; margin-bottom: 20px; }
+.rating-pill {
+  display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px 10px;
+  padding: 10px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 14px 30px -22px rgba(18, 22, 28, .35); font-size: 14.5px; color: var(--muted);
+}
+.rating-pill strong { font-family: var(--font-head); font-weight: 800; color: var(--ink); }
+.stars { display: inline-flex; align-items: center; gap: 2px; color: #f59e0b; }
+.stars .ico { width: 17px; height: 17px; }
+
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.review-card {
+  display: flex; flex-direction: column; gap: 20px; padding: 28px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 26px 54px -36px rgba(18, 22, 28, .28);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.review-card:hover { box-shadow: 0 36px 64px -34px rgba(10, 60, 160, .32); }
+.js .review-card.reveal.in:hover { transform: translateY(-5px); }
+.review-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.review-tag {
+  padding: 5px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue);
+  font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: .01em;
+}
+.review-text { flex: 1; font-size: 15.5px; line-height: 1.65; color: var(--graphite); }
+.review-author {
+  display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line);
+}
+.review-avatar {
+  width: 42px; height: 42px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--blue-soft); color: var(--blue);
+  font-family: var(--font-head); font-weight: 800; font-size: 14px; letter-spacing: -.01em;
+}
+.review-author strong { display: block; font-family: var(--font-head); font-size: 15px; line-height: 1.25; color: var(--ink); }
+.review-author span { display: block; font-size: 13.5px; color: var(--muted); }
+
 /* ---------- Chamada final ---------- */
 .cta-wrap { padding-bottom: 100px; }
 .cta {
@@ -379,13 +418,15 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.08
 @media (max-width: 1100px) {
   .nozzle { height: 150px; }
   .nav { gap: 24px; }
+  .reviews-grid { gap: 18px; }
+  .review-card { padding: 24px; }
 }
 
 @media (max-width: 860px) {
   body { font-size: 16.5px; }
   :root { --header-h: 64px; }
   .container, .hero-grid { width: calc(100% - 72px); margin-left: 54px; margin-right: 18px; }
-  .header-inner, .cta-wrap .container, .footer-inner { width: calc(100% - 36px); margin-inline: auto; }
+  .header-inner, .reviews .container, .cta-wrap .container, .footer-inner { width: calc(100% - 36px); margin-inline: auto; }
   .header-inner { gap: 12px; }
   .nav { display: none; }
   .brand { gap: 10px; min-width: 0; }
@@ -410,6 +451,10 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.08
 
   .trail-end { height: 90px; }
   .trail-end .anchor { left: 50%; }
+  .reviews { padding: 8px 0 68px; }
+  .reviews-head { margin-bottom: 32px; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 16px; }
+  .review-card { padding: 22px; }
   .cta-wrap { padding-bottom: 72px; }
   .cta { border-radius: 32px; }
   .btn-white { padding: 16px 24px; font-size: 16px; }
